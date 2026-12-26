@@ -1,0 +1,4 @@
+build/
+dist/
+# Адрес вебхука Discord. Это секрет, на GitHub его не выкладывайте.
+src/webhook.txt

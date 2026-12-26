@@ -1,0 +1,62 @@
+# Слова для поиска. После правки программу нужно пересобрать (build.ps1).
+#
+# strong: характерное название. Совпадение в имени файла, мода или домена = красный уровень.
+# weak:   обычное слово, может совпасть случайно. Совпадение = жёлтый уровень.
+# class:  имя функции чита. Ищется в классах модов и в путях классов внутри javaw.
+#
+# Минимум 4 символа, регистр не важен.
+
+strong: pulsevisuals
+strong: systemdlc
+strong: cortexclient
+strong: liquidbounce
+strong: meteor-client
+strong: meteorclient
+strong: meteordevelopment
+strong: wurstclient
+strong: wurst-client
+strong: net/wurstclient
+strong: vape.gg
+strong: vapelite
+strong: vapev4
+strong: doomsdayclient
+strong: novoline
+strong: wexside
+strong: akrien
+strong: thunderhack
+strong: killaura
+strong: triggerbot
+strong: aimassist
+
+weak: zenith
+weak: nursultan
+weak: celestial
+weak: autoclicker
+weak: injector
+weak: xray
+weak: cheat
+
+class: killaura
+class: triggerbot
+class: aimassist
+class: aimbot
+class: autototem
+class: autocrystal
+class: crystalaura
+class: autoclicker
+class: bowaimbot
+class: hitboxexpand
+class: wallhack
+class: playeresp
+class: antiknockback
+class: legitaura
+
+# folder: папка или файл, которые чит оставляет на ПК. Можно %APPDATA%, %LOCALAPPDATA%, %TEMP%.
+folder: %LOCALAPPDATA%\III-client
+folder: %APPDATA%\.minecraft\meteor-client
+folder: %APPDATA%\.minecraft\wurst
+folder: %APPDATA%\.minecraft\LiquidBounce
+
+# file: размер в байтах, SHA-256 и название. Ловит только точно такой же файл.
+file: 29425664 8631e04cc12af5d57d3e61696560354073f7b0c693977931669c2db484716d19 Pulse Visuals, сборка III
+file: 13187226 8f7fbb5a0128debac6c613e7321e006e30df6e76ee94192018826561a190d346 загрузчик Pulse Visuals, сборка III

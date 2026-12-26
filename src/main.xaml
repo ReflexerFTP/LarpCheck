@@ -1,0 +1,337 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LarpCheck" Width="800" Height="620" MinWidth="680" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="#111315" Foreground="#ECEEF0"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+
+  <Window.Resources>
+    <SolidColorBrush x:Key="Text" Color="#ECEEF0"/>
+    <SolidColorBrush x:Key="Muted" Color="#969DA5"/>
+    <SolidColorBrush x:Key="Surface" Color="#1A1D20"/>
+    <SolidColorBrush x:Key="Hover" Color="#23272B"/>
+    <SolidColorBrush x:Key="Line" Color="#2A2F34"/>
+    <BooleanToVisibilityConverter x:Key="Vis"/>
+
+    <Style x:Key="Primary" TargetType="Button">
+      <Setter Property="Foreground" Value="#111315"/>
+      <Setter Property="Background" Value="#ECEEF0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="22,11"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#FFFFFF"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Background" Value="#C9CDD2"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Quiet" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{StaticResource Surface}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#2A2F34"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Caption" TargetType="Button">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#2A2F34"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Text}"/>
+      <Setter Property="SelectionBrush" Value="#5A6672"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="B" Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="10,9">
+              <ScrollViewer x:Name="PART_ContentHost"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#969DA5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Текст, который можно выделить и скопировать -->
+    <Style x:Key="Mono" TargetType="TextBox">
+      <Setter Property="IsReadOnly" Value="True"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="#B9C0C7"/>
+      <Setter Property="SelectionBrush" Value="#5A6672"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox"><ScrollViewer x:Name="PART_ContentHost" Margin="-2,0"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border x:Name="B" Width="20" Height="20" CornerRadius="5" Background="{StaticResource Surface}" BorderBrush="#6B737B" BorderThickness="1">
+                <Path x:Name="M" Data="M4,9 L8,13 L14.5,5" Stroke="#111315" StrokeThickness="2" Visibility="Collapsed"/>
+              </Border>
+              <ContentPresenter Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#ECEEF0"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="Background" Value="#ECEEF0"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="#ECEEF0"/>
+                <Setter TargetName="M" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Tab" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,4,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="12,7">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse Width="8" Height="8" Fill="{TemplateBinding Background}" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Text}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="Background" Value="#23272B"/>
+                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="RowHead" TargetType="ToggleButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="12,12">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <ContentPresenter/>
+                <Path x:Name="A" Grid.Column="1" Data="M0,0 L4.5,4.5 L9,0" Stroke="{StaticResource Muted}" StrokeThickness="1.5" VerticalAlignment="Center" Margin="14,2,2,0" RenderTransformOrigin="0.5,0.5"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Surface}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="A" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleY="-1"/></Setter.Value></Setter>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="MinWidth" Value="8"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb"><Border Background="#3A4046" CornerRadius="4"/></ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid x:Name="Root" Background="#111315">
+    <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition/></Grid.RowDefinitions>
+
+    <Grid>
+      <TextBlock Text="LarpCheck" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" Margin="18,0,0,0"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <Button x:Name="Min" Style="{StaticResource Caption}" AutomationProperties.Name="Свернуть">
+          <Path Data="M0,0 L10,0" Stroke="#969DA5" StrokeThickness="1"/>
+        </Button>
+        <Button x:Name="Quit" Style="{StaticResource Caption}" AutomationProperties.Name="Закрыть">
+          <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#969DA5" StrokeThickness="1"/>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <!-- 1. Начало -->
+    <StackPanel x:Name="StartView" Grid.Row="1" Width="460" VerticalAlignment="Center" Margin="0,0,0,36">
+      <TextBlock Text="Проверка на читы" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" FontWeight="SemiBold"/>
+      <TextBlock TextWrapping="Wrap" LineHeight="21" Margin="0,14,0,0"
+                 Text="Программа один раз посмотрит Minecraft и его память, моды, недавние запуски, программы на рабочем столе и в загрузках, удалённые файлы, следы чистки, подключения и совпадения в кэше DNS."/>
+      <TextBlock x:Name="Privacy" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0" Foreground="{StaticResource Muted}"
+                 Text="Историю браузера, пароли, переписку и фото не открывает. Ничего не меняет и без отдельного согласия не отправляет. В результатах будут пути к файлам, показывайте их только модератору."/>
+      <Grid Margin="0,28,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Text="Ник в игре" Foreground="{StaticResource Muted}" FontSize="12.5" Margin="0,0,0,6"/>
+          <TextBox x:Name="Nick" MaxLength="32" AutomationProperties.Name="Ник в игре"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Text="Код от модератора" Foreground="{StaticResource Muted}" FontSize="12.5" Margin="0,0,0,6"/>
+          <TextBox x:Name="Code" MaxLength="32" AutomationProperties.Name="Код от модератора"/>
+        </StackPanel>
+      </Grid>
+      <CheckBox x:Name="Agree" Margin="0,20,0,0" Content="Это мой ПК, я согласен на проверку"/>
+      <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+        <Button x:Name="Go" Style="{StaticResource Primary}" Content="Начать проверку" IsDefault="True"/>
+        <TextBlock x:Name="Hint" Foreground="#F0B849" VerticalAlignment="Center" Margin="16,0,0,0" TextWrapping="Wrap" MaxWidth="270"/>
+      </StackPanel>
+    </StackPanel>
+
+    <!-- 1б. Соглашение о наблюдении: только если модератор выдал код с часами -->
+    <StackPanel x:Name="AgreeView" Grid.Row="1" Width="540" VerticalAlignment="Center" Margin="0,0,0,28" Visibility="Collapsed">
+      <TextBlock Text="Наблюдение за Minecraft" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" FontWeight="SemiBold"/>
+      <TextBlock x:Name="AgreeTime" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,6"/>
+      <TextBlock Text="Что смотрим" FontWeight="SemiBold" Margin="0,14,0,3"/>
+      <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="{StaticResource Muted}"
+                 Text="Посторонние DLL и код в Minecraft, моды, доступ к его памяти, скрытые от записи окна и новые программы, похожие на чит. В случайный момент память игры просматривается ещё раз."/>
+      <TextBlock Text="Что получат модераторы" FontWeight="SemiBold" Margin="0,14,0,3"/>
+      <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="{StaticResource Muted}"
+                 Text="Ник, код, адрес сервера из игры, итог проверки, время, запуск и закрытие игры, названия и пути найденных файлов. Экран, чат, пароли и сами файлы не отправляются. О находках программа вам не сообщает, их видят только модераторы."/>
+      <TextBlock Text="Как остановить" FontWeight="SemiBold" Margin="0,14,0,3"/>
+      <TextBlock x:Name="AgreeStop" TextWrapping="Wrap" LineHeight="20" Foreground="{StaticResource Muted}"/>
+      <CheckBox x:Name="AgreeWatch" Margin="0,22,0,0" Content="Я прочитал и согласен на наблюдение"/>
+      <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+        <Button x:Name="WatchYes" Style="{StaticResource Primary}" Content="Начать"/>
+        <Button x:Name="WatchNo" Style="{StaticResource Quiet}" Content="Только проверка" Padding="18,11" Margin="8,0,0,0"/>
+        <TextBlock x:Name="WatchHint" Foreground="#F0B849" VerticalAlignment="Center" Margin="16,0,0,0"/>
+      </StackPanel>
+    </StackPanel>
+
+    <!-- 2. Проверка -->
+    <StackPanel x:Name="ScanView" Grid.Row="1" Width="460" VerticalAlignment="Center" Margin="0,0,0,44" Visibility="Collapsed">
+      <TextBlock Text="Идёт проверка" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" FontWeight="SemiBold"/>
+      <Grid Height="4" Margin="0,26,0,14">
+        <Border Background="{StaticResource Hover}" CornerRadius="2"/>
+        <Border x:Name="Bar" Background="#ECEEF0" CornerRadius="2" HorizontalAlignment="Left" Width="0"/>
+      </Grid>
+      <DockPanel>
+        <TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/>
+        <TextBlock x:Name="Step" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+    </StackPanel>
+
+    <!-- 3. Результаты -->
+    <Grid x:Name="ResultView" Grid.Row="1" Margin="32,8,20,20" Visibility="Collapsed">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <Grid Margin="0,0,12,0">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock x:Name="Verdict" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="Meta" Foreground="{StaticResource Muted}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="20,2,0,0">
+          <Button x:Name="Save" Style="{StaticResource Quiet}" Content="Сохранить" Margin="0,0,8,0"/>
+          <Button x:Name="Again" Style="{StaticResource Quiet}" Content="Заново"/>
+        </StackPanel>
+      </Grid>
+      <StackPanel Grid.Row="1" Margin="0,16,12,10">
+        <Border x:Name="Strip" Background="{StaticResource Surface}" CornerRadius="8" Padding="14,8,8,8" Margin="0,0,0,14" Visibility="Collapsed">
+          <DockPanel>
+            <Button x:Name="StripButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Padding="12,6" Margin="14,0,0,0"/>
+            <TextBlock x:Name="StripText" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          </DockPanel>
+        </Border>
+        <TextBlock x:Name="VerdictHint" TextWrapping="Wrap" LineHeight="20"/>
+        <TextBlock x:Name="Partial" Foreground="#F0B849" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        <StackPanel Orientation="Horizontal" Margin="-12,16,0,0">
+          <RadioButton x:Name="Tab3" Style="{StaticResource Tab}" Background="#FF7B72"/>
+          <RadioButton x:Name="Tab2" Style="{StaticResource Tab}" Background="#F0B849"/>
+          <RadioButton x:Name="Tab1" Style="{StaticResource Tab}" Background="#7FB2F0"/>
+          <RadioButton x:Name="Tab0" Style="{StaticResource Tab}" Background="#6B737B"/>
+        </StackPanel>
+      </StackPanel>
+      <ScrollViewer x:Name="Scroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="-12,0,0,0" Focusable="False">
+        <ItemsControl x:Name="List" Margin="0,0,12,0">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+                <StackPanel>
+                  <ToggleButton x:Name="Head" Style="{StaticResource RowHead}" AutomationProperties.Name="{Binding Title}" IsChecked="{Binding Open}">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Right" Text="{Binding Time}" Foreground="{StaticResource Muted}" FontSize="12.5" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                      <TextBlock Text="{Binding Title}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                  </ToggleButton>
+                  <StackPanel Margin="12,0,36,16" Visibility="{Binding IsChecked, ElementName=Head, Converter={StaticResource Vis}}">
+                    <TextBlock Text="{Binding Detail}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20"/>
+                    <TextBox Style="{StaticResource Mono}" Text="{Binding Path, Mode=OneWay}" Margin="0,8,0,0" Visibility="{Binding HasPath, Converter={StaticResource Vis}}"/>
+                    <TextBox Style="{StaticResource Mono}" Text="{Binding Items, Mode=OneWay}" Margin="0,8,0,0" Visibility="{Binding HasItems, Converter={StaticResource Vis}}"/>
+                    <Button Style="{StaticResource Quiet}" Content="Показать в папке" Tag="{Binding Path}" HorizontalAlignment="Left" Margin="0,12,0,0" Visibility="{Binding CanShow, Converter={StaticResource Vis}}"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
